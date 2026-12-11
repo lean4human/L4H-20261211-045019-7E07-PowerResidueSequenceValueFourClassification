@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045019-7E07-PowerResidueSequenceValueFourClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a\\colon\\mathbb{N}\\to\\mathbb{N}$ be the sequence in OEIS A374911 with $a(0)=1$ and\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\nAre $3$ and $9$ exactly the indices at which the sequence takes the value $4$? That is, does the classification\n\n$$\\forall n\\in\\mathbb{N},\\qquad a(n)=4\\iff (n=3\\lor n=9)$$\n\nhold?",
+          "title": "Indices with value four in OEIS A374911",
+          "value": "The question asks for the complete set of indices giving value four in a sequence defined by two modular powers. It requires verifying both listed indices and excluding every other natural index."
+        },
+        "zh": {
+          "statement": "设 $a\\colon\\mathbb{N}\\to\\mathbb{N}$ 为 OEIS A374911 数列。定义 $a(0)=1$，并令\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\n数列恰好在下标 $3$ 和 $9$ 处取值为 $4$ 吗？也就是说，下列分类是否成立？\n\n$$\\forall n\\in\\mathbb{N},\\qquad a(n)=4\\iff (n=3\\lor n=9).$$",
+          "title": "OEIS A374911 中取值为四的下标",
+          "value": "本题要求确定由两个模幂余数递推定义的数列中取值为四的全部下标，既要验证所列的两个下标，也要排除其余所有自然数下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bryle Morga"
+        ],
+        "locator": "The final question in the comments section of OEIS entry A374911, asking which indices give value four. OEIS 条目 A374911 的评论栏末问，询问数列在哪些下标处取值为四。",
+        "path": "README.md",
+        "prior_credit": "Bryle Morga's OEIS entry poses the question. The Trureturing team proves the full classification in the theorem titled Value four in its blueprint. 原题见 Bryle Morga 的 OEIS 条目。Trureturing 团队在蓝图中题为 Value four 的定理给出了完整分类。",
+        "revision": "638f878098b87e891c68cda6009c397dd61603bb",
+        "sha256": "910083c306c51e72d10e4bfddf2c745fbb218a6180dbe72878da804f4bad196a"
+      },
+      "state": "preparing",
+      "target_digest": "73bbfe96cfea0ee214dfa1be4ea8490b512fe3b2fc77c1d7dbc1e873daf38769"
+    }
+  }
 }
