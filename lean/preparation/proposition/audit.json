@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero index belongs to the domain and uses the explicitly stated initial value.",
+      "clause": "natural-domain",
+      "conclusion": "The sequence returns a natural number at every index in the original domain.",
+      "definitions": "The manuscript explicitly starts the natural numbers at zero, matching the Lean input and result types.",
+      "dependencies": "The domain and codomain use Lean's natural numbers and ordinary natural-number arithmetic.",
+      "hypotheses": "The type supplies the natural-number domain without requiring positivity of a classified index.",
+      "nonvacuity": "The source data begin at zero and give examples at both later indices named in the question.",
+      "quantifiers": "Each index is a natural number, and the classification quantifies over all such indices.",
+      "scope_and_credit": "The offset on line 184 and initialization on line 131 of the OEIS snapshot ground this domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero branch supplies the base case and never evaluates either recursive remainder.",
+      "clause": "initial-value",
+      "conclusion": "The zero value is one, so zero cannot occur among the indices giving value four.",
+      "definitions": "The first arm of the dependent conditional returns one when its input is zero.",
+      "dependencies": "The initial value comes from the definition and is available before either recursive case is applied.",
+      "hypotheses": "Selecting the zero arm requires precisely that the given index equals zero.",
+      "nonvacuity": "The first term of the OEIS data is one and both positive recursive arguments can reach index zero.",
+      "quantifiers": "The initial value fixes the single index zero within a sequence on every natural number.",
+      "scope_and_credit": "OEIS A374911 gives this base value on line 131, and its data begin with one on line 148.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the least positive index, both arguments become zero. The separate zero branch supplies both values.",
+      "clause": "positive-recursion",
+      "conclusion": "The positive arm calls the sequence at the same two remainders specified by the source recurrence.",
+      "definitions": "Each power uses the current index as its exponent and modulus. The two resulting sequence values are added.",
+      "dependencies": "For either power, the remainder is strictly below the positive modulus, which justifies both recursive calls.",
+      "hypotheses": "For a natural index, the condition that it differs from zero is equivalent to the displayed lower bound of one.",
+      "nonvacuity": "At one the recurrence gives two, so the recurrence specifies concrete values starting immediately after zero.",
+      "quantifiers": "The recurrence applies separately at every positive natural index, as in the frozen displayed equation.",
+      "scope_and_credit": "The formula on line 131 of the OEIS snapshot supplies both bases, the exponent, the modulus, and the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Division by one yields zero for both dividends. The zero arm handles index zero directly.",
+      "clause": "remainder-convention",
+      "conclusion": "Both computed remainders are natural indices smaller than the original index for the recursive calls.",
+      "definitions": "Lean's natural remainder percent operator gives the least nonnegative remainder for a positive divisor.",
+      "dependencies": "The termination proof invokes the natural remainder bound once for each recursive call with the same positive divisor.",
+      "hypotheses": "The positive modulus in the manuscript is available in the recursive arm from the proof of nonzero index.",
+      "nonvacuity": "Even when a power is divisible by its modulus, remainder zero is a valid recursive argument.",
+      "quantifiers": "The remainder convention applies to either dividend and each positive natural modulus used by the recurrence.",
+      "scope_and_credit": "The manuscript spells out the usual meaning of the modulo operation used in the OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the value is one. The listed cases three and nine both have value four in the published data.",
+      "clause": "complete-classification",
+      "conclusion": "From a value of four the target yields index three or nine, and each index equality implies the value of four.",
+      "definitions": "The sequence in the target uses the previously audited base case and the two original remainder arguments.",
+      "dependencies": "The later Trureturing theorem gives the same equivalence for the same recurrence over all natural indices.",
+      "hypotheses": "The target assumes only a natural index. The condition of taking value four appears on one side of the equivalence.",
+      "nonvacuity": "The sample and comments record both named indices as actual occurrences, leaving the universal exclusion as a proof obligation.",
+      "quantifiers": "The equivalence is asserted for every natural index, with the initial index zero included.",
+      "scope_and_credit": "The final OEIS comments question on line 220 supplies the original scope. The Trureturing blueprint records the later proof of this question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "daa135d155e4f0865a8a4255e83fee92dcc7d29c800f898d4f429a2025375fe0",
+  "repository": "lean4human/L4H-20261211-045019-7E07-PowerResidueSequenceValueFourClassification",
+  "reviewer_operation": "site-review-eCqXD0F6kQzqYll_4DciWdtXuBm18faTdzzrYCy2BM0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS entry defines the sequence on line 131, starts its data at zero, and explicitly asks on line 220 whether three and nine are the only indices giving value four. Lines 148 and 208 already identify both indices as instances, so the two directions of the equivalence faithfully express the complete question. The anchors account for the natural domain, base value, both positive recursive calls and the remainder convention, then match the full equivalence. The separately stated questions on positive value coverage and value-five parity have different conclusions. The later proof credit is attached to the fixed Trureturing theorem.",
+  "source_digest": "910083c306c51e72d10e4bfddf2c745fbb218a6180dbe72878da804f4bad196a",
+  "target_id": "proposition"
+}
