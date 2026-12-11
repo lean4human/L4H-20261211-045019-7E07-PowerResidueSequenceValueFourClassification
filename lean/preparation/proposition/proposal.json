@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\mathbb{N}=\\{0,1,2,\\ldots\\}$.",
+      "id": "natural-domain",
+      "lean_fragment": "def a374911Seq (n : ℕ) : ℕ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a\\colon\\mathbb{N}\\to\\mathbb{N}$ be the sequence in OEIS A374911 with $a(0)=1$ and",
+      "id": "initial-value",
+      "lean_fragment": "if hn : n = 0 then 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$",
+      "id": "positive-recursion",
+      "lean_fragment": "if hn : n = 0 then 1 else a374911Seq (2 ^ n % n) + a374911Seq (3 ^ n % n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive index $n$, $x\\bmod n$ is the least nonnegative remainder of $x$ upon division by $n$.",
+      "id": "remainder-convention",
+      "lean_fragment": "else a374911Seq (2 ^ n % n) + a374911Seq (3 ^ n % n)\ntermination_by n\ndecreasing_by\n  all_goals exact Nat.mod_lt _ (Nat.pos_of_ne_zero hn)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Are $3$ and $9$ exactly the indices at which the sequence takes the value $4$? That is, does the classification\n\n$$\\forall n\\in\\mathbb{N},\\qquad a(n)=4\\iff (n=3\\lor n=9)$$\n\nhold?",
+      "id": "complete-classification",
+      "lean_fragment": "∀ n : ℕ, a374911Seq n = 4 ↔ n = 3 ∨ n = 9",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-638f878098b87e891c68cda6009c397dd61603bb",
+  "reading": {
+    "en": {
+      "contribution": "The target states a complete classification over the natural numbers, including zero. It requires both showing that the two listed indices give value four and ruling out every other index.",
+      "credit": "The question appears in the comments of Bryle Morga's 2024 OEIS entry A374911. The Trureturing team proves the full classification in the theorem titled Value four in its blueprint.",
+      "motivation": "OEIS A374911 lists three and nine as indices giving value four. The final question asks whether any other natural index gives that value in the sequence defined by powers and remainders.",
+      "statement": "Let $a\\colon\\mathbb{N}\\to\\mathbb{N}$ be the sequence in OEIS A374911 with $a(0)=1$ and\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\nAre $3$ and $9$ exactly the indices at which the sequence takes the value $4$? That is, does the classification\n\n$$\\forall n\\in\\mathbb{N},\\qquad a(n)=4\\iff (n=3\\lor n=9)$$\n\nhold?",
+      "title": "Indices with value four in OEIS A374911"
+    },
+    "zh": {
+      "contribution": "冻结命题对含零的全体自然数下标作完整分类，既要验证所列的两个下标都取值为四，也要排除其余下标。",
+      "credit": "原题见 Bryle Morga 于二〇二四年提交的 OEIS 条目 A374911 的评论栏。Trureturing 团队在蓝图中题为 Value four 的定理给出了完整证明。",
+      "motivation": "OEIS 条目 A374911 列出取值为四的下标三和九。评论栏的最后一问询问，在这个由幂的余数递推定义的数列中，是否还有其他自然数下标取值为四。",
+      "statement": "设 $a\\colon\\mathbb{N}\\to\\mathbb{N}$ 为 OEIS A374911 数列。定义 $a(0)=1$，并令\n\n$$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n)\\qquad(n\\ge 1).$$\n\n数列恰好在下标 $3$ 和 $9$ 处取值为 $4$ 吗？也就是说，下列分类是否成立？\n\n$$\\forall n\\in\\mathbb{N},\\qquad a(n)=4\\iff (n=3\\lor n=9).$$",
+      "title": "OEIS A374911 中取值为四的下标"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045019-7E07-PowerResidueSequenceValueFourClassification",
+  "review_scope": {
+    "boundary_cases": "At zero the value is one by definition. At one both remainders are zero and the two zero terms sum to two. At three and nine the source data give value four.",
+    "correspondence": {
+      "conclusion": "The forward implication restricts every occurrence of value four to index three or nine. The reverse implication verifies that each of those two indices gives value four.",
+      "correspondence": "Lean takes remainders by the current index in the two recursive arguments and orders both calls by that index. The target uses an equivalence with a disjunction of the two index equalities.",
+      "definitions": "The Lean function uses natural indices and values, returns one at zero, and at each positive index sums the sequence at the remainders of two and three raised to that index modulo the index itself.",
+      "hypotheses": "The classification is unconditional for each natural index. Positivity is the condition for applying the recursive equation. The separate zero branch supplies the remaining value.",
+      "reviewer": "site-review-eCqXD0F6kQzqYll_4DciWdtXuBm18faTdzzrYCy2BM0",
+      "scope": "This target captures the final comments question on value four. The same entry separately raises positive integer coverage and the parity of indices giving value five.",
+      "source_statement": "The last comment question in OEIS A374911 asks whether three and nine are exactly the indices giving value four. The sample data and the example list identify both indices as instances."
+    },
+    "dependencies": "The target uses Mathlib natural-number powers and remainder, with the strict remainder bound justifying descent. The later Trureturing proof is documented separately as a solution to the full target.",
+    "domains": "The sequence and its recursive arguments are natural numbers. The offset in the entry and the zero branch in the definition place zero in the domain of the universal classification.",
+    "nonvacuity": "The two indicated indices occur explicitly in the source data. Both must satisfy the value equality, and the universal quantifier requires the exclusion of every other natural index.",
+    "preparer": "site-publication-638f878098b87e891c68cda6009c397dd61603bb",
+    "reviewer": "site-review-eCqXD0F6kQzqYll_4DciWdtXuBm18faTdzzrYCy2BM0",
+    "source_sha256": "910083c306c51e72d10e4bfddf2c745fbb218a6180dbe72878da804f4bad196a",
+    "target_digest": "73bbfe96cfea0ee214dfa1be4ea8490b512fe3b2fc77c1d7dbc1e873daf38769"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bryle Morga"
+    ],
+    "locator": "The final question in the comments section of OEIS entry A374911, asking which indices give value four. OEIS 条目 A374911 的评论栏末问，询问数列在哪些下标处取值为四。",
+    "path": "README.md",
+    "prior_credit": "Bryle Morga's OEIS entry poses the question. The Trureturing team proves the full classification in the theorem titled Value four in its blueprint. 原题见 Bryle Morga 的 OEIS 条目。Trureturing 团队在蓝图中题为 Value four 的定理给出了完整分类。",
+    "revision": "638f878098b87e891c68cda6009c397dd61603bb",
+    "sha256": "910083c306c51e72d10e4bfddf2c745fbb218a6180dbe72878da804f4bad196a"
+  },
+  "source_digest": "910083c306c51e72d10e4bfddf2c745fbb218a6180dbe72878da804f4bad196a",
+  "sources": {
+    "README.md": {
+      "sha256": "910083c306c51e72d10e4bfddf2c745fbb218a6180dbe72878da804f4bad196a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef a374911Seq (n : ℕ) : ℕ :=\n  if hn : n = 0 then 1 else a374911Seq (2 ^ n % n) + a374911Seq (3 ^ n % n)\ntermination_by n\ndecreasing_by\n  all_goals exact Nat.mod_lt _ (Nat.pos_of_ne_zero hn)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, a374911Seq n = 4 ↔ n = 3 ∨ n = 9\n",
+    "state": "preparing",
+    "target_digest": "73bbfe96cfea0ee214dfa1be4ea8490b512fe3b2fc77c1d7dbc1e873daf38769"
+  },
+  "target_id": "proposition"
+}
